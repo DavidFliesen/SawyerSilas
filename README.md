@@ -1,9 +1,15 @@
 # Sawyer Silas · Official Music
 https://sawyersilas.pages.dev
 
-**Website release v1.1.21** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
+**Website release v1.1.22** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
 
 Artist page for singer/songwriter Sawyer Silas with songs released via Ridgeworn Records.
+
+## Release v1.1.22
+
+- Added Deezer and iHeartRadio single links with matching icons on the Christmas song page and homepage, bringing each grid to eight services.
+- Resolved the supplied Deezer share link to its direct album URL; confirmed the title and artist on both services.
+- Preserved all six existing Christmas links, other songs, audio previews and navigation. Updated every page’s version footer.
 
 ## Release v1.1.21
 
