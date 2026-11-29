@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { auditSite } from '../scripts/audit-site.mjs';
 
-test('Christmas release permits pending links but rejects artist profiles and broken listen anchors', async () => {
+test('Christmas release rejects artist profiles and broken listen anchors', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'sawyer-christmas-'));
   try {
     await cp('public', dir, {recursive:true});
@@ -13,7 +13,7 @@ test('Christmas release permits pending links but rejects artist profiles and br
     const original = await readFile(path, 'utf8');
     await writeFile(path, original.replace('href="#listen"', 'href="#missing-listen"'));
     await assert.rejects(auditSite(dir), /broken fragment/);
-    await writeFile(path, original.replace('https://distrokid.com/hyperfollow/sawyersilas/back-when-christmas-was-bigger-than-the-world', 'https://open.spotify.com/artist/example'));
+    await writeFile(path, original.replace('https://open.spotify.com/track/2pCeuWMYQ3j2tUkvJjob6m', 'https://open.spotify.com/artist/example'));
     await assert.rejects(auditSite(dir), /invalid direct service URL/);
   } finally { await rm(dir, {recursive:true, force:true}); }
 });

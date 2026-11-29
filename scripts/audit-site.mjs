@@ -4,7 +4,6 @@ import { pathToFileURL } from 'node:url';
 
 const decode = value => value.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(["'])(.*?)\2/g)].map(m => [m[1], decode(m[3])]));
-const christmasPresave = 'https://distrokid.com/hyperfollow/sawyersilas/back-when-christmas-was-bigger-than-the-world';
 const caughtServices = {
   spotify: /^https:\/\/open\.spotify\.com\/(?:album|track)\/[A-Za-z0-9]+(?:\?.*)?$/,
   applemusic: /^https:\/\/music\.apple\.com\/[a-z]{2}\/(?:album|song)\/[^/?]+\/\d+(?:\?.*)?$/,
@@ -15,6 +14,14 @@ const caughtServices = {
   tidal: /^https:\/\/(?:listen\.|www\.)?tidal\.com\/(?:browse\/)?(?:album|track)\/\d+(?:\?.*)?$/,
   iheartradio: /^https:\/\/www\.iheart\.com\/artist\/[^/]+\/(?:albums|songs)\/[^/?]+\/?$/,
   deezer: /^https:\/\/www\.deezer\.com\/(?:[a-z]{2}\/)?(?:album|track)\/\d+$/,
+};
+const christmasServices = {
+  spotify: caughtServices.spotify,
+  applemusic: caughtServices.applemusic,
+  itunes: caughtServices.applemusic,
+  tidal: caughtServices.tidal,
+  amazonmusic: caughtServices.amazonmusic,
+  amazon: /^https:\/\/(?:www\.)?amazon\.com\/dp\/[A-Z0-9]+(?:\?.*)?$/,
 };
 async function walk(dir) {
   const files = [];
@@ -53,8 +60,12 @@ export async function auditSite(directory, { expectedVersion } = {}) {
       if (!html.includes('datetime="2026-11-29"')) errors.push(name + ': release date missing');
       if (!serviceLinks.length && !html.includes('(links coming soon)')) errors.push(name + ': pending release notice missing');
       if (serviceLinks.length && html.includes('(links coming soon)')) errors.push(name + ': remove stale pending notice');
+      for (const service of Object.keys(christmasServices)) {
+        if (!serviceLinks.some(link => link['data-service'] === service)) errors.push(name + ': missing listening service ' + service);
+      }
+      if (/data-presave|Nov 29 Pre-Release/.test(grid)) errors.push(name + ': stale pre-release link');
       for (const link of serviceLinks) {
-        if (!(link['data-service'] === 'spotify' && link['data-presave'] === 'true' && link.href === christmasPresave) && !caughtServices[link['data-service']]?.test(link.href || '')) errors.push(name + ': invalid direct service URL');
+        if (!christmasServices[link['data-service']]?.test(link.href || '')) errors.push(name + ': invalid direct service URL');
       }
     } else if (serviceLinks.length < 8) errors.push(name + ': listening services missing');
     if (/songs\/(?:gator-bob|one-more-angel)\//.test(name)) {
@@ -65,7 +76,7 @@ export async function auditSite(directory, { expectedVersion } = {}) {
     if (new Set(serviceLinks.map(a => a.href)).size !== serviceLinks.length) errors.push(name + ': duplicate service URLs');
     if (/Read the Story<\/a>/i.test(html)) errors.push(name + ': short story button returned');
     if ((html.match(/class="button primary"[^>]*>Read the Full Story<\/a>/g) || []).length !== 1) errors.push(name + ': expected one full story action');
-    if (/distrokid\.com\/hyperfollow|<iframe/i.test(christmas ? html.replaceAll(christmasPresave, '') : html)) errors.push(name + ': unexpected redirect service or embedded player');
+    if (/distrokid\.com\/hyperfollow|<iframe/i.test(html)) errors.push(name + ': unexpected redirect service or embedded player');
     if (!html.includes('Ridgeworn Records') || !/Website release v\d+\.\d+\.\d+/.test(html)) errors.push(name + ': footer credits/version missing');
     if (expectedVersion && !html.includes('Website release v' + expectedVersion)) errors.push(name + ': expected website release v' + expectedVersion);
   }
