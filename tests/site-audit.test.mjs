@@ -18,6 +18,17 @@ test('Christmas release rejects artist profiles and broken listen anchors', asyn
   } finally { await rm(dir, {recursive:true, force:true}); }
 });
 
+test('Christmas iTunes purchase link must target the store', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'sawyer-itunes-'));
+  try {
+    await cp('public', dir, {recursive:true});
+    const path = join(dir, 'songs/back-when-christmas-was-bigger-than-the-world/index.html');
+    const original = await readFile(path, 'utf8');
+    await writeFile(path, original.replace('?app=itunes', ''));
+    await assert.rejects(auditSite(dir), /invalid direct service URL/);
+  } finally { await rm(dir, {recursive:true, force:true}); }
+});
+
 test('all source and built pages have real stories, listening lists, and valid internal references', async () => {
   await auditSite('public');
   await auditSite('dist', { expectedVersion: JSON.parse(await readFile('site-config.json', 'utf8')).version });

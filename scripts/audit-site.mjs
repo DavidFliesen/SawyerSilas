@@ -22,7 +22,7 @@ const christmasServices = {
   iheartradio: caughtServices.iheartradio,
   spotify: caughtServices.spotify,
   applemusic: caughtServices.applemusic,
-  itunes: caughtServices.applemusic,
+  itunes: /^https:\/\/(?:music|itunes)\.apple\.com\/[a-z]{2}\/(?:album|song)\/[^/?]+\/(?:id)?\d+\?.*\bapp=itunes\b/,
   tidal: caughtServices.tidal,
   amazonmusic: caughtServices.amazonmusic,
   amazon: /^https:\/\/(?:www\.)?amazon\.com\/dp\/[A-Z0-9]+(?:\?.*)?$/,

@@ -1,9 +1,16 @@
 # Sawyer Silas · Official Music
 https://sawyersilas.pages.dev
 
-**Website release v1.1.23** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
+**Website release v1.1.24** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
 
 Artist page for singer/songwriter Sawyer Silas with songs released via Ridgeworn Records.
+
+## Release v1.1.24
+
+- Corrected the Christmas iTunes button to use the iTunes Store URL with `app=itunes`, rather than the plain Apple Music URL.
+- Clarified the buttons as “iTunes (buy)” and “Apple Music (stream)” on the homepage and Christmas song page.
+- Restored validation requiring the iTunes destination parameter to prevent recurrence. Preserved all ten service buttons and existing audio previews.
+- Apple may display a shared web preview before app handoff; native iPad/iPhone handoff was not tested in this environment.
 
 ## Release v1.1.23
 
