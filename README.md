@@ -1,9 +1,15 @@
 # Sawyer Silas · Official Music
 https://sawyersilas.pages.dev
 
-**Website release v1.1.19** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
+**Website release v1.1.20** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
 
 Artist page for singer/songwriter Sawyer Silas with songs released via Ridgeworn Records.
+
+## Release v1.1.20
+
+- Added matching iTunes, Apple Music and Spotify pre-release buttons to the Christmas song page and homepage.
+- Spotify currently uses this single’s HyperFollow pre-save page, explicitly labeled Nov 29 Pre-Release; replace it with a verified direct Spotify song/album URL when available. This is a narrow exception to the direct-link policy.
+- Removed the pending-links message; preserved every existing song link, release date, preview and navigation anchor.
 
 ## Release v1.1.19
 

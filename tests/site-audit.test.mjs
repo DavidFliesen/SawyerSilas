@@ -13,7 +13,7 @@ test('Christmas release permits pending links but rejects artist profiles and br
     const original = await readFile(path, 'utf8');
     await writeFile(path, original.replace('href="#listen"', 'href="#missing-listen"'));
     await assert.rejects(auditSite(dir), /broken fragment/);
-    await writeFile(path, original.replace('(links coming soon)', '').replace('role="group"></div>', 'role="group"><a data-service="spotify" href="https://open.spotify.com/artist/example">Spotify</a></div>'));
+    await writeFile(path, original.replace('https://distrokid.com/hyperfollow/sawyersilas/back-when-christmas-was-bigger-than-the-world', 'https://open.spotify.com/artist/example'));
     await assert.rejects(auditSite(dir), /invalid direct service URL/);
   } finally { await rm(dir, {recursive:true, force:true}); }
 });
