@@ -1,9 +1,15 @@
 # Sawyer Silas · Official Music
 https://sawyersilas.pages.dev
 
-**Website release v1.1.22** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
+**Website release v1.1.23** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
 
 Artist page for singer/songwriter Sawyer Silas with songs released via Ridgeworn Records.
+
+## Release v1.1.23
+
+- Added YouTube and YouTube Music links with matching icons to the Christmas song page and homepage, bringing each listening grid to ten services.
+- Used direct watch URLs for the supplied video ID, omitting share-tracking parameters.
+- Preserved all eight existing links, other song pages, audio previews and navigation. Updated every page’s version footer.
 
 ## Release v1.1.22
 

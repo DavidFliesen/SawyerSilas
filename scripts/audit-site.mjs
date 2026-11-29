@@ -16,6 +16,8 @@ const caughtServices = {
   deezer: /^https:\/\/www\.deezer\.com\/(?:[a-z]{2}\/)?(?:album|track)\/\d+$/,
 };
 const christmasServices = {
+  youtube: caughtServices.youtube,
+  youtubemusic: caughtServices.youtubemusic,
   deezer: caughtServices.deezer,
   iheartradio: caughtServices.iheartradio,
   spotify: caughtServices.spotify,
