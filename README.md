@@ -1,9 +1,13 @@
 # Sawyer Silas · Official Music
 https://sawyersilas.pages.dev
 
-**Website release v1.2.1** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
+**Website release v1.2.2** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
 
 Artist page for singer/songwriter Sawyer Silas with songs released via Ridgeworn Records.
+
+## Release v1.2.2
+
+Jingle Bells now has a standalone 30-second AAC preview. Removed the public HyperFollow button and retained the release calendar. The full recording is excluded.
 
 ## Release v1.2.1
 
