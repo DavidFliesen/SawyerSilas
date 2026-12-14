@@ -1,9 +1,13 @@
 # Sawyer Silas · Official Music
 https://sawyersilas.pages.dev
 
-**Website release v1.2.3** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
+**Website release v1.2.4** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
 
 Artist page for singer/songwriter Sawyer Silas with songs released via Ridgeworn Records.
+
+## Release v1.2.4
+
+Changed both holiday previews from intros to refrain selections: Christmas in a Cardboard Box 0:40–1:10; Jingle Bells 1:10–1:40. Versioned player URLs refresh cached clips.
 
 ## Release v1.2.3
 
