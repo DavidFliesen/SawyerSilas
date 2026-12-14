@@ -1,9 +1,13 @@
 # Sawyer Silas · Official Music
 https://sawyersilas.pages.dev
 
-**Website release v1.2.2** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
+**Website release v1.2.3** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
 
 Artist page for singer/songwriter Sawyer Silas with songs released via Ridgeworn Records.
+
+## Release v1.2.3
+
+Christmas in a Cardboard Box and Jingle Bells each have a native 30-second AAC preview. Neither page links to HyperFollow. Only excerpts are distributed.
 
 ## Release v1.2.2
 
