@@ -1,9 +1,13 @@
 # Sawyer Silas · Official Music
 https://sawyersilas.pages.dev
 
-**Website release v1.2.4** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
+**Website release v1.2.5** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
 
 Artist page for singer/songwriter Sawyer Silas with songs released via Ridgeworn Records.
+
+## Release v1.2.5
+
+Jingle Bells preview: 1:12.40–1:42.40, starting at the chorus entrance after the Frosty verse. The Cardboard Box clip is unchanged.
 
 ## Release v1.2.4
 
