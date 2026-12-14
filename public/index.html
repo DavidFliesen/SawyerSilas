@@ -4,19 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171912">
-  <meta name="description" content="Sawyer Silas music on Ridgeworn Records. Discover Back When Christmas Was Bigger Than The World, hear a 30-second preview, and explore every song and story.">
+  <meta name="description" content="Three Christmas singles by Sawyer Silas: a care package across the sea, a seat by the fire and a childhood Christmas Eve.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Back When Christmas Was Bigger Than The World | Sawyer Silas">
-  <meta property="og:description" content="Colored lights, familiar voices, and the Christmas Eve wonder of being a kid again.">
-  <meta property="og:image" content="./assets/back-when-christmas-was-bigger-than-the-world.jpg">
-  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:title" content="Sawyer’s Christmas Songs | Sawyer Silas">
+  <meta property="og:description" content="Three Christmas singles by Sawyer Silas: a care package across the sea, a seat by the fire and a childhood Christmas Eve.">
+  <meta property="og:image" content="https://sawyersilas.pages.dev/assets/care-package.webp">
+  <meta property="og:image:type" content="image/webp">
   <meta property="og:image:width" content="1254">
   <meta property="og:image:height" content="1254">
-  <meta property="og:image:alt" content="Back When Christmas Was Bigger Than The World by Sawyer Silas — When Christmas filled the whole world">
-  <title>Sawyer Silas | Official Music</title>
+  <meta property="og:image:alt" content="A handmade star, a letter and a family photograph in a care package on deck">
+  <title>Sawyer’s Christmas Songs | Sawyer Silas</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=1.1.24">
-  <script src="./site.js?v=1.1.24" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=1.2.0">
+  <script>
+    if (['#story', '#listen'].includes(location.hash)) {
+      location.replace('./songs/back-when-christmas-was-bigger-than-the-world/' + location.hash);
+    }
+  </script>
+  <script src="./site.js?v=1.2.0" defer></script>
 </head>
 <body class="theme-christmas">
   <a class="skip" href="#main">Skip to music</a>
@@ -24,88 +29,18 @@
     <div class="wrap top-inner">
       <a class="wordmark" href="./">Sawyer <i>Silas</i></a>
       <nav aria-label="Main navigation">
-        <a href="#story">The Story</a>
-        <a href="#listen">Listen</a>
+        <a href="#christmas">Christmas Songs</a>
+
         <a href="#artist">About</a>
         <a href="#music">Music</a>
       </nav>
     </div>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="release-title">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> Sawyer Silas · Featured single</p>
-          <h1 id="release-title">Back When<br><em>Christmas</em><br>Was Bigger Than<br>The World</h1>
-          <p class="lede">Colored lights, familiar voices, and the Christmas Eve wonder of being a kid again.</p>
-          <p class="release-date"><time datetime="2026-11-29">Sunday, November 29, 2026</time></p>
-          <div class="actions">
-            <a class="button primary" href="#story">Read the Full Story</a>
-            <a class="button quiet" href="#listen">Listen</a>
-          </div>
-        </div>
-        <figure class="cover">
-          <img src="./assets/back-when-christmas-was-bigger-than-the-world.jpg" alt="Painted Christmas cover: a child beneath a glowing tree while family gathers beside the fireplace" width="1254" height="1254" fetchpriority="high">
-        </figure>
-      </div>
-    </section>
-
-    <section class="story" id="story" aria-labelledby="story-title">
-      <div class="wrap story-grid">
-        <div>
-          <p class="eyebrow"><span></span> Behind the song</p>
-          <h2 id="story-title">When Christmas<br><em>filled the world</em></h2>
-          <p class="place">Childhood wonder · Family · Christmas Eve</p>
-          <div class="actions"><a class="button primary" href="#listen">LISTEN</a></div>
-        </div>
-        <div class="story-copy">
-          <p class="opening">Remember when Christmas felt bigger than everything else?</p>
-          <p>The colored lights. The smell of cookies. Familiar voices gathered in the same room. And that long Christmas Eve when you tried so hard to fall asleep, but couldn’t stop listening for something on the roof.</p>
-          <p>“Back When Christmas Was Bigger Than The World” returns to the wonder of being a kid in simpler times, when being together was the heart of the holiday.</p>
-          <p>With a gentle country sway and the warmth of Irish fiddle, the song holds onto those little things that felt enormous: a tree full of lights, a house full of family, and a whole world of possibility waiting for morning.</p>
-          <blockquote>’Cause believing was easy,<br>and sleeping was hard.</blockquote>
-          <p style="margin-top:1.5rem">A little Christmas nostalgia from Sawyer Silas, for everyone who remembers looking up through the branches and wishing that feeling could last.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="listen" id="listen" aria-labelledby="listen-title">
-      <div class="wrap listen-inner">
-        <div>
-          <p class="eyebrow"><span></span> From the record</p>
-          <h2 id="listen-title">Hear the <em>song</em></h2>
-          <p>Play a 30-second preview of the single.</p>
-        </div>
-        <div class="listen-controls">
-          <div class="preview-panel">
-            <div class="preview-heading">
-              <span>Song preview</span>
-              <span class="preview-length">30 seconds</span>
-            </div>
-            <audio class="song-preview" controls controlslist="nodownload" preload="none" src="./assets/back-when-christmas-was-bigger-than-the-world-preview.m4a" aria-label="Back When Christmas Was Bigger Than The World 30-second preview">
-              Your browser does not support the audio player.
-            </audio>
-            <p class="preview-unavailable" role="status" hidden>The preview is temporarily unavailable.</p>
-          </div>
-          <div class="release-links" aria-live="polite">
-            <p class="release-notice"><strong><time datetime="2026-11-29">11/29/2026</time> release</strong></p>
-            <div class="service-grid" aria-label="Streaming and download services" role="group">
-              <a class="service-link button" data-service="itunes" href="https://itunes.apple.com/us/album/back-when-christmas-was-bigger-than-the-world-single/id6838618675?app=itunes"><svg class="service-icon" aria-hidden="true" focusable="false"><use href="./assets/music-services.svg#itunes"></use></svg>iTunes (buy)</a>
-              <a class="service-link button" data-service="applemusic" href="https://music.apple.com/us/album/back-when-christmas-was-bigger-than-the-world-single/6838618675?uo=4"><svg class="service-icon" aria-hidden="true" focusable="false"><use href="./assets/music-services.svg#applemusic"></use></svg>Apple Music (stream)</a>
-              <a class="service-link button" data-service="spotify" href="https://open.spotify.com/track/2pCeuWMYQ3j2tUkvJjob6m"><svg class="service-icon" aria-hidden="true" focusable="false"><use href="./assets/music-services.svg#spotify"></use></svg>Spotify</a>
-              <a class="service-link button" data-service="tidal" href="https://tidal.com/track/581830357"><svg class="service-icon" aria-hidden="true" focusable="false"><use href="./assets/music-services.svg#tidal"></use></svg>TIDAL</a>
-              <a class="service-link button" data-service="amazonmusic" href="https://music.amazon.com/albums/B0HSRLW3R2?trackAsin=B0HSRRGFDJ"><svg class="service-icon" aria-hidden="true" focusable="false"><use href="./assets/music-services.svg#amazonmusic"></use></svg>Amazon Music (stream)</a>
-              <a class="service-link button" data-service="amazon" href="https://amazon.com/dp/B0HSRRGFDJ"><svg class="service-icon" aria-hidden="true" focusable="false"><use href="./assets/music-services.svg#amazon"></use></svg>Amazon (buy MP3)</a>
-              <a class="service-link button" data-service="deezer" href="https://www.deezer.com/us/album/1154311091"><svg class="service-icon" aria-hidden="true" focusable="false"><use href="./assets/music-services.svg#deezer"></use></svg>Deezer</a>
-              <a class="service-link button" data-service="iheartradio" href="https://www.iheart.com/artist/sawyer-silas-52206517/albums/back-when-christmas-was-bigger-than-the-world-450160991/"><svg class="service-icon" aria-hidden="true" focusable="false"><use href="./assets/music-services.svg#iheartradio"></use></svg>iHeartRadio</a>
-              <a class="service-link button" data-service="youtube" href="https://www.youtube.com/watch?v=pNME57ygB3E"><svg class="service-icon" aria-hidden="true" focusable="false"><use href="./assets/music-services.svg#youtube"></use></svg>YouTube</a>
-              <a class="service-link button" data-service="youtubemusic" href="https://music.youtube.com/watch?v=pNME57ygB3E"><svg class="service-icon" aria-hidden="true" focusable="false"><use href="./assets/music-services.svg#youtubemusic"></use></svg>YouTube Music</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <section class="holiday-hub" id="christmas"><div class="wrap"><p class="eyebrow"><span></span> Ridgeworn Records · Holiday collection</p><h1>Sawyer’s <em>Christmas Songs</em></h1><p class="lede">A box from home. A seat by the fire. A night too full of wonder to sleep.</p><div class="sleeves"><article class="sleeve"><a href="./songs/christmas-in-a-cardboard-box/"><img src="./assets/care-package.webp" width="1254" height="1254" alt="A handmade star, a letter and a family photograph in a care package on deck"><div><small>NO. 01　/　DEC 20</small><h2>Christmas in a Cardboard Box</h2><p>A little home from across the sea</p><b>Explore the song →</b></div></a></article>
+<article class="sleeve"><a href="./songs/jingle-bells-fer-evry-left-out-soul/"><img src="./assets/lantern-cabin.webp" width="1254" height="1254" alt="A guitar and a glowing lantern beside a snowy cabin window"><div><small>NO. 02　/　DEC 20</small><h2>Jingle Bells</h2><p>fer ev’ry left-out soul</p><b>Explore the song →</b></div></a></article>
+<article class="sleeve"><a href="./songs/back-when-christmas-was-bigger-than-the-world/"><img src="./assets/christmas-childhood.webp" width="1254" height="1254" alt="A child looking up into a lighted Christmas tree while family gathers nearby"><div><small>NO. 03　/　OUT NOW</small><h2>Back When Christmas Was Bigger Than The World</h2><p>A childhood Christmas Eve</p><b>Explore the song →</b></div></a></article>
+</div><p class="holiday-note">December 15 · Pre-sale and pre-save for the two new singles　 /　 December 20 · Release day</p></div></section>
     <section class="artist" id="artist" aria-labelledby="artist-title">
       <div class="wrap artist-grid">
         <img class="portrait" src="./assets/sawyer-silas.webp" alt="Sawyer Silas in a brown hat beside an autumn mountain creek" width="1122" height="1402" loading="lazy">
@@ -123,6 +58,7 @@
         <p class="eyebrow"><span></span> The catalog</p>
         <h2 id="music-title">Music by <em>Sawyer Silas</em></h2>
         <div class="record-list" id="records">
+<article class="record" data-title="Christmas in a Cardboard Box (A little home from across the sea)" data-date="2026-12-20"><img src="./assets/care-package.webp" alt="" width="64" height="64" loading="lazy"><div><p class="record-date"><time datetime="2026-12-20">December 20, 2026</time></p><h3><a href="./songs/christmas-in-a-cardboard-box/">Christmas in a Cardboard Box (A little home from across the sea)</a></h3></div><a class="text-link" href="./songs/christmas-in-a-cardboard-box/#story">Song story</a></article><article class="record" data-title="Jingle Bells (fer ev’ry left-out soul)" data-date="2026-12-20"><img src="./assets/lantern-cabin.webp" alt="" width="64" height="64" loading="lazy"><div><p class="record-date"><time datetime="2026-12-20">December 20, 2026</time></p><h3><a href="./songs/jingle-bells-fer-evry-left-out-soul/">Jingle Bells (fer ev’ry left-out soul)</a></h3></div><a class="text-link" href="./songs/jingle-bells-fer-evry-left-out-soul/#story">Song story</a></article>
           <article class="record" data-title="Back When Christmas Was Bigger Than The World" data-date="2026-11-29">
             <img src="./assets/back-when-christmas-was-bigger-than-the-world.jpg" alt="" width="64" height="64" loading="lazy">
             <div><p class="record-date"><time datetime="2026-11-29">November 29, 2026</time></p><h3><a href="./songs/back-when-christmas-was-bigger-than-the-world/">Back When Christmas Was Bigger Than The World</a></h3></div>
@@ -158,7 +94,7 @@
       <span id="share-status" role="status"></span>
     </div>
     <p class="wrap label-credit">Sawyer Silas releases music through Ridgeworn Records.</p>
-    <p class="wrap site-release">Website release v1.1.24</p>
+    <p class="wrap site-release">Website release v1.2.0</p>
   </footer>
 </body>
 </html>

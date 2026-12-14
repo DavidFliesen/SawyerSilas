@@ -1,9 +1,13 @@
 # Sawyer Silas · Official Music
 https://sawyersilas.pages.dev
 
-**Website release v1.1.24** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
+**Website release v1.2.0** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
 
 Artist page for singer/songwriter Sawyer Silas with songs released via Ridgeworn Records.
+
+## Release v1.2.0
+
+The homepage is the three-song Christmas collection. The two December singles have dedicated artwork, stories and release calendars (pre-sale/pre-save December 15; release December 20, 2026). Only add a player when its actual 30-second excerpt is available. Never commit the full recording.
 
 ## Release v1.1.24
 

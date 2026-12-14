@@ -56,10 +56,12 @@ export async function auditSite(directory, { expectedVersion } = {}) {
     const name = relative(root, path);
     if (!/<!doctype html>/i.test(html) || !/<head[\s>]/i.test(html) || !/<main[\s>]/i.test(html) || !/<h1[\s>]/i.test(html) || !/<\/html>/i.test(html)) errors.push(name + ': incomplete or empty page');
     if (ids.length !== new Set(ids).size) errors.push(name + ': duplicate element IDs');
-    for (const id of ['story', 'listen', 'artist', 'main']) if (!ids.includes(id)) errors.push(name + ': missing #' + id);
+    const hub = name === 'index.html';
+    const upcoming = ['songs/christmas-in-a-cardboard-box/index.html','songs/jingle-bells-fer-evry-left-out-soul/index.html'].includes(name);
+    for (const id of (hub ? ['christmas','music','artist','main'] : ['story', 'listen', 'artist', 'main'])) if (!ids.includes(id)) errors.push(name + ': missing #' + id);
     const grid = html.match(/<div class="service-grid"[^>]*>([\s\S]*?)<\/div>/)?.[1] || '';
     const serviceLinks = [...grid.matchAll(/<a\b[^>]+>/g)].map(m => attrs(m[0]));
-    const christmas = (name === 'index.html' || name === 'songs/back-when-christmas-was-bigger-than-the-world/index.html');
+    const christmas = (name === 'songs/back-when-christmas-was-bigger-than-the-world/index.html');
     if (christmas) {
       if (!html.includes('datetime="2026-11-29"')) errors.push(name + ': release date missing');
       if (!serviceLinks.length && !html.includes('(links coming soon)')) errors.push(name + ': pending release notice missing');
@@ -71,7 +73,8 @@ export async function auditSite(directory, { expectedVersion } = {}) {
       for (const link of serviceLinks) {
         if (!christmasServices[link['data-service']]?.test(link.href || '')) errors.push(name + ': invalid direct service URL');
       }
-    } else if (serviceLinks.length < 8) errors.push(name + ': listening services missing');
+    } else if (upcoming && (!['2026-12-15','2026-12-20'].every(d => html.includes('datetime="'+d+'"')))) errors.push(name + ': release calendar missing');
+    else if (!hub && !upcoming && serviceLinks.length < 8) errors.push(name + ': listening services missing');
     if (/songs\/(?:gator-bob|one-more-angel)\//.test(name)) {
       const required = ['spotify', 'applemusic', 'amazonmusic', 'youtubemusic', 'tidal', 'qobuz', 'iheartradio', 'amazon'];
       if (name.includes('gator-bob')) required.push('youtube');
@@ -79,8 +82,8 @@ export async function auditSite(directory, { expectedVersion } = {}) {
     }
     if (new Set(serviceLinks.map(a => a.href)).size !== serviceLinks.length) errors.push(name + ': duplicate service URLs');
     if (/Read the Story<\/a>/i.test(html)) errors.push(name + ': short story button returned');
-    if ((html.match(/class="button primary"[^>]*>Read the Full Story<\/a>/g) || []).length !== 1) errors.push(name + ': expected one full story action');
-    if (/distrokid\.com\/hyperfollow|<iframe/i.test(html)) errors.push(name + ': unexpected redirect service or embedded player');
+    if (!hub && (html.match(/class="button primary"[^>]*>Read the Full Story<\/a>/g) || []).length !== 1) errors.push(name + ': expected one full story action');
+    if (/distrokid\.com\/dashboard|<iframe/i.test(html) || (!upcoming && /distrokid\.com\/hyperfollow/i.test(html))) errors.push(name + ': unexpected redirect service or embedded player');
     if (!html.includes('Ridgeworn Records') || !/Website release v\d+\.\d+\.\d+/.test(html)) errors.push(name + ': footer credits/version missing');
     if (expectedVersion && !html.includes('Website release v' + expectedVersion)) errors.push(name + ': expected website release v' + expectedVersion);
   }
@@ -125,9 +128,9 @@ export async function auditSite(directory, { expectedVersion } = {}) {
   });
   const feature = pages.get(resolve(root, 'index.html'))?.html || '';
   const christmasPage = pages.get(resolve(root, 'songs/back-when-christmas-was-bigger-than-the-world/index.html'))?.html || '';
-  const gridOf = html => html.match(/<div class="service-grid"[^>]*>([\s\S]*?)<\/div>/)?.[1].replaceAll('../../', './') || '';
-  if (gridOf(feature) !== gridOf(christmasPage)) errors.push('Christmas featured listening grids disagree');
-  if (!feature.includes('back-when-christmas-was-bigger-than-the-world-preview.m4a')) errors.push('Christmas featured preview missing');
+  const sleeves = [...feature.matchAll(/<article class="sleeve"><a href="\.\/songs\/([^"]+)\/">/g)].map(m=>m[1]);
+  if (sleeves.join(',') !== 'christmas-in-a-cardboard-box,jingle-bells-fer-evry-left-out-soul,back-when-christmas-was-bigger-than-the-world') errors.push('Holiday collection missing or out of order');
+  if (!christmasPage.includes('back-when-christmas-was-bigger-than-the-world-preview.m4a')) errors.push('Christmas preview missing');
   if (errors.length) throw new Error('Site audit failed:\n' + errors.join('\n'));
   const result = {directory, pages:htmlFiles.length, internalReferences, featuredServices:grids[0].size, errors:0};
   console.log(JSON.stringify(result));

@@ -193,3 +193,15 @@ blockquote{margin:1.55rem 0 0;padding:.35rem 0 .35rem 1.2rem;border-left:2px sol
 .theme-christmas .preview-panel{background:linear-gradient(145deg,#fff2d438,#fff2d412);border-color:#efc47d66}
 .theme-christmas .artist{background:#172b22}
 .theme-christmas .links-pending{margin-top:.7rem;font-size:.9rem}
+
+/* Holiday collection and the December double release */
+.holiday-hub{background:radial-gradient(ellipse at 90% 15%,#4c3527,transparent 58%),linear-gradient(125deg,#132c24,#172019 68%,#31251d);padding:clamp(2.5rem,5vw,5rem) 0}
+.holiday-hub h1{max-width:none;font-size:clamp(3rem,6.5vw,6.4rem);margin:.35em 0 .15em}
+.holiday-hub .lede{max-width:48rem}
+.sleeves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.4vw,2.4rem);margin-top:2rem}
+.sleeve{background:#19241d;border:1px solid #827253;border-radius:4px;overflow:hidden}
+.sleeve a{display:block;color:#fff1d8;text-decoration:none;height:100%}.sleeve a:hover,.sleeve a:focus-visible{background:#27392c;outline:2px solid #ecc686;outline-offset:-2px}
+.sleeve img{width:100%;height:auto;display:block}.sleeve a div{padding:1.15rem}.sleeve small,.sleeve b,.holiday-note{color:#ecc686}.sleeve h2{font-size:clamp(1.6rem,2.5vw,2.6rem);margin:.45rem 0}.sleeve p{margin:0 0 .75rem}.holiday-note{margin-top:1.4rem}
+.parcel{--gold:#ffbf78;--ink:#121e2c}.parcel .hero,.parcel .story{background:linear-gradient(125deg,#0f2136,#25364a)}.parcel .listen{background:#283039}.parcel .preview-panel{border:1px dashed #ebb887;background:#2c2524}
+.cabin{--gold:#ffd995}.cabin .hero{background:radial-gradient(ellipse at 80% 60%,#694224,#321f23 65%,#21191a)}.cabin .story{background:#332425}.cabin .listen{background:linear-gradient(135deg,#3b211c,#222c25)}
+@media(max-width:720px){.sleeves{grid-template-columns:1fr}.sleeve{max-width:30rem;margin-inline:auto;width:100%}}
