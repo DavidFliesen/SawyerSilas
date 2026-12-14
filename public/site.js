@@ -24,7 +24,12 @@ function addCatalogRelease(release) {
     art.width = 64;
     art.height = 64;
     art.loading = 'lazy';
-    record.append(art);
+    const coverLink = document.createElement('a');
+    coverLink.href = release.url;
+    coverLink.className = 'record-cover';
+    coverLink.setAttribute('aria-label', 'Listen to ' + release.title + ' on Apple Music');
+    coverLink.append(art);
+    record.append(coverLink);
   } else {
     record.append(document.createElement('span'));
   }

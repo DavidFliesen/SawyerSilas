@@ -1,9 +1,13 @@
 # Sawyer Silas · Official Music
 https://sawyersilas.pages.dev
 
-**Website release v1.2.0** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
+**Website release v1.2.1** · [https://davidfliesen.github.io/SawyerSilas](https://davidfliesen.github.io/SawyerSilas)
 
 Artist page for singer/songwriter Sawyer Silas with songs released via Ridgeworn Records.
+
+## Release v1.2.1
+
+Revised the two December song stories using the artist’s account. All six song pages link to the other five songs by cover and title; the homepage catalog includes all six. Audio previews for the two December singles await the recordings.
 
 ## Release v1.2.0
 

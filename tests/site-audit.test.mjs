@@ -71,3 +71,14 @@ test('audit rejects a removed or changed Caught in the Rise direct link', async 
     await assert.rejects(auditSite(dir), /invalid direct URL for tidal/);
   } finally { await rm(dir, {recursive:true, force:true}); }
 });
+
+test('every catalog cover links to a distinct other song and the homepage includes all songs', async () => {
+  const { readdir } = await import('node:fs/promises');
+  const slugs = (await readdir('public/songs', {withFileTypes:true})).filter(d => d.isDirectory()).map(d => d.name);
+  for (const slug of ['', ...slugs]) {
+    const html = await readFile(slug ? 'public/songs/' + slug + '/index.html' : 'public/index.html','utf8');
+    const catalog = html.split('<section class="music"')[1].split('</section>')[0];
+    const linked = [...catalog.matchAll(/<a class="record-cover" href="[^"]*songs\/([^/]+)\/"[^>]*><img /g)].map(m => m[1]);
+    assert.deepEqual(linked.sort(), slugs.filter(s => s !== slug).sort());
+  }
+});

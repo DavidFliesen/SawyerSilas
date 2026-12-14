@@ -205,3 +205,5 @@ blockquote{margin:1.55rem 0 0;padding:.35rem 0 .35rem 1.2rem;border-left:2px sol
 .parcel{--gold:#ffbf78;--ink:#121e2c}.parcel .hero,.parcel .story{background:linear-gradient(125deg,#0f2136,#25364a)}.parcel .listen{background:#283039}.parcel .preview-panel{border:1px dashed #ebb887;background:#2c2524}
 .cabin{--gold:#ffd995}.cabin .hero{background:radial-gradient(ellipse at 80% 60%,#694224,#321f23 65%,#21191a)}.cabin .story{background:#332425}.cabin .listen{background:linear-gradient(135deg,#3b211c,#222c25)}
 @media(max-width:720px){.sleeves{grid-template-columns:1fr}.sleeve{max-width:30rem;margin-inline:auto;width:100%}}
+
+.record-cover{display:block;width:fit-content;line-height:0}.record-cover:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.record-cover:hover img{filter:brightness(1.12)}
